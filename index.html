@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#eef1ef" />
+    <meta
+      name="description"
+      content="灰烬之梦 · CINERIS SOMNIA — 一座没有尽头的纯白疗养院长廊，一次梦核式的第一人称漫游。"
+    />
+    <title>灰烬之梦 · CINERIS SOMNIA</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23eef1ef'/%3E%3Cpath d='M12 44h40M18 20h28M32 12v40' stroke='%23383f3c' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='6' fill='none' stroke='%23943f37'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+  <body>
+    <div id="stage" aria-hidden="true"></div>
+
+    <div id="loading" aria-live="polite">
+      <div class="loading-mark">✳</div>
+      <p>正在显影</p>
+      <span>PLEASE WAIT / 3:33</span>
+    </div>
+
+    <div id="hud" aria-hidden="true">
+      <header class="hud-top">
+        <div class="hud-brand">
+          <span class="hud-mark">灰烬之梦</span>
+          <span class="hud-en">CINERIS SOMNIA</span>
+        </div>
+        <div class="hud-meta">
+          <span>静养栋 · 三层</span>
+          <span class="hud-time">3:33</span>
+        </div>
+      </header>
+
+      <div class="reticle"><i></i></div>
+
+      <footer class="hud-bottom">
+        <div class="hud-controls">
+          <span><b>W A S D</b> 行走</span>
+          <span><b>鼠标</b> 环顾</span>
+          <span><b>E</b> 收音机</span>
+          <span><b>M</b> 静音</span>
+        </div>
+        <div id="radioPrompt" class="radio-prompt">
+          <span class="key">E</span>
+          <span class="prompt-main">
+            <b id="radioAction">打开收音机</b>
+            <small id="radioSub">老式收音机 · 信号微弱</small>
+          </span>
+          <span class="prompt-extra" id="radioExtra">R 换一页信</span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="letter" aria-live="polite">
+      <div class="letter-tape" aria-hidden="true"></div>
+      <div class="letter-head">
+        <span id="letterMeta">遗落的信纸 · 01</span>
+        <span id="letterCount">01 / 10</span>
+      </div>
+      <p id="letterText"></p>
+      <div class="letter-foot">
+        <span>— 静养栋 · 3 时 33 分</span>
+        <span class="letter-hint">R 换一页</span>
+      </div>
+    </div>
+
+    <div id="intro" class="screen">
+      <div class="screen-grain" aria-hidden="true"></div>
+      <div class="intro-inner">
+        <p class="kicker">A DREAMCORE WALK · WARD 03</p>
+        <div class="title-rule" aria-hidden="true"><span></span><i>†</i><span></span></div>
+        <h1>灰烬之梦</h1>
+        <p class="jp">CINERIS SOMNIA</p>
+        <p class="jp-small">― 忘れられた静養棟 ―</p>
+        <p class="desc">
+          白昼没有尽头。走廊也是。<br />
+          请沿着光走，不要数窗子。
+        </p>
+        <button id="enterBtn" class="dream-btn" type="button">
+          <span>进 入 长 廊</span>
+          <small>ENTER THE CORRIDOR</small>
+        </button>
+        <p class="intro-hint">
+          建议佩戴耳机 · WASD 移动 · 鼠标环顾 · E 与收音机说话
+        </p>
+      </div>
+      <div class="intro-corner left">24°C / 无风</div>
+      <div class="intro-corner right">3:33 / 白昼</div>
+    </div>
+
+    <div id="pause" class="screen hidden">
+      <div class="screen-grain" aria-hidden="true"></div>
+      <div class="pause-inner">
+        <p class="kicker">THE LIGHT IS STILL WAITING</p>
+        <h2>光还在门外</h2>
+        <p class="pause-copy">
+          你松开了指针。<br />
+          走廊没有离开，它只是把呼吸放得更轻了一些。
+        </p>
+        <button id="resumeBtn" class="dream-btn" type="button">
+          <span>继 续 行 走</span>
+          <small>CONTINUE</small>
+        </button>
+        <p class="pause-note">ESC 暂停 · M 静音 · 建议全屏</p>
+        <p id="pauseError" class="pause-error" hidden></p>
+      </div>
+    </div>
+
+    <div id="toast" role="status"></div>
+
+    <div id="fatal" class="hidden">
+      <div class="fatal-inner">
+        <p class="kicker">DEVELOPER ERROR</p>
+        <h2>无法显影</h2>
+        <p id="fatalMsg">场景初始化失败。</p>
+        <p class="fatal-note">请使用支持 WebGL 2 的桌面浏览器，并确认硬件加速已开启。</p>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
